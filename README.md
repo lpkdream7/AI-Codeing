@@ -1,37 +1,34 @@
-# 今日清单
+# AI-Codeing
 
-这是一个用于探索和实践 AI Coding 的仓库。当前版本是一款轻量、专注、支持账户和多端同步的中文待办 Web App。
+这个仓库按功能划分为两个独立目录，每个目录都有自己的源码、运行说明和部署配置。
 
-## 功能
+## 项目目录
 
-- 新增、完成、编辑和删除任务
-- 按今天、接下来、已完成筛选
-- 任务搜索、优先级和截止日期
-- 完成进度统计与删除撤销
-- ChatGPT 账户登录与数据隔离
-- D1 云端数据库自动保存
-- 手机、平板和电脑多端同步
-- 首次登录自动迁移旧版浏览器任务
-- 多端并发修改冲突检测
-- 响应式桌面与手机布局
+| 目录 | 功能 | 服务端口 |
+| --- | --- | --- |
+| [`today-list/`](today-list/) | 今日清单：支持账户、多端同步和自托管的中文待办应用 | 80 / 443 |
+| [`creator-suite/`](creator-suite/) | Dockerfile、Docker Compose 和 Kubernetes YAML 创建器 | 8080 / 8090 / 8091 |
 
-## 本地运行
+## 今日清单
 
 ```bash
+cd today-list
 npm install
 npm run dev
 ```
 
-打开 `http://localhost:3000` 即可使用。
-
-## 自托管准备
-
-腾讯云 Ubuntu、Docker、MySQL、邮箱注册登录和每日备份的完整部署说明见 [`deploy/SELF_HOSTING.md`](deploy/SELF_HOSTING.md)。
-
-最简启动方式：
+腾讯云自托管：
 
 ```bash
-git clone https://github.com/lpkdream7/AI-Codeing.git
-cd AI-Codeing
-sudo bash deploy/start.sh
+sudo bash today-list/deploy/start.sh
 ```
+
+## 容器配置工具箱
+
+```bash
+cd creator-suite
+docker compose up -d --build
+```
+
+具体功能和部署说明请查看各目录中的 `README.md`。
+

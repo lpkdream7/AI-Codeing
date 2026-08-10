@@ -64,7 +64,7 @@ MySQL 由 `deploy/mysql/compose.yaml` 管理。数据保存在命名卷 `today-l
 
 ```bash
 git clone https://github.com/lpkdream7/AI-Codeing.git
-cd AI-Codeing
+cd AI-Codeing/today-list
 sudo bash deploy/start.sh
 ```
 
