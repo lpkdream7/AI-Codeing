@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="通过可视化表单快速生成 Kubernetes 工作负载与 Service YAML" />
+  <title>Kubernetes YAML 创建器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">CONTAINER CONFIG STUDIO · 8091</p>
+        <h1>Kubernetes<br><span>YAML 创建器</span></h1>
+        <p class="lede">从容器参数到可部署清单，把集群配置变成一张清楚的表单。</p>
+      </div>
+      <nav class="switches" aria-label="切换创建器">
+        <a id="dockerLink" href="/">Dockerfile</a>
+        <a id="composeLink" href="/">Compose</a>
+      </nav>
+    </header>
+
+    <section class="workspace">
+      <form id="builder" class="panel controls">
+        <div class="panel-head"><span>01</span><h2>工作负载</h2><button type="button" id="reset" class="text-button">重置</button></div>
+        <div class="grid2">
+          <label>资源类型<select id="kind"><option>Deployment</option><option>StatefulSet</option></select></label>
+          <label>副本数量<input id="replicas" type="number" min="1" max="100" value="2" /></label>
+        </div>
+        <div class="grid2">
+          <label>应用名称<input id="name" value="my-app" spellcheck="false" /></label>
+          <label>命名空间<input id="namespace" value="default" spellcheck="false" /></label>
+        </div>
+        <label>容器镜像<input id="image" value="nginx:1.29-alpine" spellcheck="false" /></label>
+        <div class="grid2">
+          <label>容器端口<input id="containerPort" type="number" min="1" max="65535" value="80" /></label>
+          <label>镜像拉取策略<select id="pullPolicy"><option>IfNotPresent</option><option>Always</option><option>Never</option></select></label>
+        </div>
+
+        <h3>网络服务</h3>
+        <div class="grid2">
+          <label>Service 类型<select id="serviceType"><option>ClusterIP</option><option>NodePort</option><option>LoadBalancer</option><option value="None">不创建 Service</option></select></label>
+          <label>服务端口<input id="servicePort" type="number" min="1" max="65535" value="80" /></label>
+        </div>
+        <label id="nodePortRow" hidden>NodePort <small>30000–32767</small><input id="nodePort" type="number" min="30000" max="32767" value="30080" /></label>
+
+        <h3>运行配置</h3>
+        <label>环境变量 <small>每行 KEY=VALUE</small><textarea id="env" rows="3" placeholder="APP_ENV=production"></textarea></label>
+        <div class="resource-grid">
+          <label>请求 CPU<input id="requestCpu" value="100m" spellcheck="false" /></label>
+          <label>请求内存<input id="requestMemory" value="128Mi" spellcheck="false" /></label>
+          <label>限制 CPU<input id="limitCpu" value="500m" spellcheck="false" /></label>
+          <label>限制内存<input id="limitMemory" value="512Mi" spellcheck="false" /></label>
+        </div>
+        <label class="check"><input id="health" type="checkbox" checked /><span>添加存活与就绪探针</span></label>
+        <label id="healthPathRow">健康检查路径<input id="healthPath" value="/" spellcheck="false" /></label>
+      </form>
+
+      <section class="panel output-panel">
+        <div class="panel-head"><span>02</span><h2>生成结果</h2><div class="actions"><button id="copy">复制</button><button id="download" class="primary">下载</button></div></div>
+        <div class="code-wrap"><div class="code-title"><i></i><i></i><i></i><b id="filename">my-app.yaml</b></div><pre><code id="output"></code></pre></div>
+        <div class="tip"><b>部署</b><span>下载后运行 <code>kubectl apply -f my-app.yaml</code></span></div>
+        <p id="status" class="status" role="status">配置会随输入实时更新</p>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="通过可视化表单快速生成生产可用的 Dockerfile" />
+  <title>Dockerfile 创建器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">CONTAINER CONFIG STUDIO · 8080</p>
+        <h1>Dockerfile<br><span>创建器</span></h1>
+        <p class="lede">把运行方式说清楚，剩下的交给生成器。</p>
+      </div>
+      <a id="switchApp" class="switch" href="/" title="打开 Compose 创建器">切换到 Compose ↗</a>
+    </header>
+
+    <section class="workspace">
+      <form id="builder" class="panel controls">
+        <div class="panel-head"><span>01</span><h2>项目参数</h2><button type="button" id="reset" class="text-button">重置</button></div>
+        <label>项目类型
+          <select id="preset">
+            <option value="node">Node.js</option><option value="python">Python</option>
+            <option value="go">Go</option><option value="static">静态网站</option><option value="custom">自定义</option>
+          </select>
+        </label>
+        <div class="grid2">
+          <label>基础镜像<input id="image" value="node:22-alpine" spellcheck="false" /></label>
+          <label>工作目录<input id="workdir" value="/app" spellcheck="false" /></label>
+        </div>
+        <label>依赖安装命令<input id="install" value="npm ci --omit=dev" spellcheck="false" /></label>
+        <label>启动命令<input id="command" value="npm start" spellcheck="false" /></label>
+        <div class="grid2">
+          <label>应用端口<input id="port" type="number" min="1" max="65535" value="3000" /></label>
+          <label>运行用户<input id="user" value="node" placeholder="可留空" spellcheck="false" /></label>
+        </div>
+        <label>环境变量 <small>每行 KEY=VALUE</small><textarea id="env" rows="3" placeholder="NODE_ENV=production">NODE_ENV=production</textarea></label>
+        <label class="check"><input id="multi" type="checkbox" /><span>使用多阶段构建</span></label>
+      </form>
+
+      <section class="panel output-panel">
+        <div class="panel-head"><span>02</span><h2>生成结果</h2><div class="actions"><button id="copy">复制</button><button id="download" class="primary">下载</button></div></div>
+        <div class="code-wrap"><div class="code-title"><i></i><i></i><i></i><b>Dockerfile</b></div><pre><code id="output"></code></pre></div>
+        <p id="status" class="status" role="status">配置会随输入实时更新</p>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

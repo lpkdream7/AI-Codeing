@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="通过可视化表单快速生成 Docker Compose YAML" />
+  <title>Docker Compose YAML 创建器</title><link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div><p class="eyebrow">CONTAINER CONFIG STUDIO · 8090</p><h1>Compose<br><span>YAML 创建器</span></h1><p class="lede">组合服务、端口与数据卷，一眼看清你的应用栈。</p></div>
+      <a id="switchApp" class="switch" href="/">← Dockerfile 创建器</a>
+    </header>
+    <section class="workspace">
+      <form id="builder" class="panel controls">
+        <div class="panel-head"><span>01</span><h2>服务配置</h2><button type="button" id="reset" class="text-button">重置</button></div>
+        <label>项目名称<input id="project" value="my-app" spellcheck="false" /></label>
+        <div class="grid2"><label>服务名称<input id="service" value="web" spellcheck="false" /></label><label>重启策略<select id="restart"><option>unless-stopped</option><option>always</option><option>on-failure</option><option>no</option></select></label></div>
+        <div class="toggle"><button type="button" data-mode="image" class="active">使用镜像</button><button type="button" data-mode="build">本地构建</button></div>
+        <label id="imageRow">镜像<input id="image" value="nginx:alpine" spellcheck="false" /></label>
+        <label id="buildRow" hidden>构建目录<input id="build" value="." spellcheck="false" /></label>
+        <div class="grid2"><label>宿主机端口<input id="hostPort" type="number" value="8080" /></label><label>容器端口<input id="containerPort" type="number" value="80" /></label></div>
+        <label>环境变量 <small>每行 KEY=VALUE</small><textarea id="env" rows="3" placeholder="APP_ENV=production"></textarea></label>
+        <label>数据卷 <small>每行 宿主机路径:容器路径</small><textarea id="volumes" rows="3" placeholder="./data:/app/data"></textarea></label>
+        <label>依赖服务 <small>逗号分隔</small><input id="depends" placeholder="db, redis" spellcheck="false" /></label>
+        <label class="check"><input id="health" type="checkbox" checked /><span>添加 HTTP 健康检查</span></label>
+      </form>
+      <section class="panel output-panel">
+        <div class="panel-head"><span>02</span><h2>生成结果</h2><div class="actions"><button id="copy">复制</button><button id="download" class="primary">下载</button></div></div>
+        <div class="code-wrap"><div class="code-title"><i></i><i></i><i></i><b>compose.yaml</b></div><pre><code id="output"></code></pre></div>
+        <div class="tip"><b>提示</b><span>下载后运行 <code>docker compose up -d</code> 即可启动。</span></div><p id="status" class="status" role="status">配置会随输入实时更新</p>
+      </section>
+    </section>
+  </main><script src="app.js"></script>
+</body></html>
